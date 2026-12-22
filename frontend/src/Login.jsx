@@ -1,37 +1,65 @@
 import { useState } from "react";
-import axios from "axios";
+import API from "./api";
 
 function Login({ onLogin }) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [isSignup, setIsSignup] = useState(false);
 
-  const handleLogin = async (e) => {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
+    setMessage("");
 
     try {
-      const response = await axios.post(
-        "http://127.0.0.1:8000/api/token/",
-        {
-          username: username,
-          password: password,
-        }
-      );
+      if (isSignup) {
+        await API.post("/resumes/register/", {
+          username,
+          email,
+          password,
+        });
 
-      onLogin(response.data.access, response.data.refresh);
-    } catch (error) {
-      setError("Invalid username or password.");
+        setMessage("Account created successfully! Please log in.");
+        setIsSignup(false);
+        setPassword("");
+      } else {
+        const response = await API.post("/api/token/", {
+          username,
+          password,
+        });
+
+        onLogin(response.data.access, response.data.refresh);
+      }
+    } catch (err) {
+      const data = err.response?.data;
+
+      if (data) {
+        const firstError = Object.values(data).flat()[0];
+        setError(firstError || "Something went wrong.");
+      } else {
+        setError("Unable to connect to the server. Please try again.");
+      }
     }
   };
 
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1>Welcome Back</h1>
-        <p>Continue your career journey with Career Compass.</p>
+        <h1>{isSignup ? "Create Account" : "Welcome Back"}</h1>
 
-        <form onSubmit={handleLogin}>
+        <p>
+          {isSignup
+            ? "Start your career journey with Career Compass."
+            : "Continue your career journey with Career Compass."}
+        </p>
+
+        <form onSubmit={handleSubmit}>
           <label>Username</label>
           <input
             type="text"
@@ -41,19 +69,53 @@ function Login({ onLogin }) {
             required
           />
 
+          {isSignup && (
+            <>
+              <label>Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                required
+              />
+            </>
+          )}
+
           <label>Password</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
+            minLength={8}
             required
           />
 
-          <button type="submit">Login →</button>
+          <button type="submit">
+            {isSignup ? "Create Account →" : "Login →"}
+          </button>
         </form>
 
         {error && <p className="error">{error}</p>}
+        {message && <p>{message}</p>}
+
+        <p>
+          {isSignup
+            ? "Already have an account?"
+            : "Don't have an account?"}
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsSignup(!isSignup);
+              setError("");
+              setMessage("");
+            }}
+          >
+            {isSignup ? "Login" : "Sign Up"}
+          </button>
+        </p>
       </div>
     </div>
   );
