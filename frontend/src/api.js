@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const API_URL = "https://ai-resume-matcher-lcmn.onrender.com";
+
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000",
+  baseURL: API_URL,
 });
 
 API.interceptors.request.use((config) => {
@@ -26,12 +28,9 @@ API.interceptors.response.use(
       try {
         const refreshToken = localStorage.getItem("refresh");
 
-        const response = await axios.post(
-          "http://127.0.0.1:8000/api/token/refresh/",
-          {
-            refresh: refreshToken,
-          },
-        );
+        const response = await axios.post(`${API_URL}/api/token/refresh/`, {
+          refresh: refreshToken,
+        });
 
         const newAccessToken = response.data.access;
 
