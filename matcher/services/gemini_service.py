@@ -1,34 +1,36 @@
-
 from google import genai
 from django.conf import settings
 from pydantic import BaseModel, Field
-
-
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY
-)
+from google.genai import types
 
 
 class ResumeAnalysis(BaseModel):
     strengths: list[str] = Field(
         description="Important strengths from the resume that match the job"
     )
-
     missing_skills: list[str] = Field(
         description="Important job skills missing from the resume"
     )
-
     suggestions: list[str] = Field(
         description="Practical suggestions to improve the resume"
     )
-
     ats_keywords: list[str] = Field(
         description="Important ATS keywords from the job description"
     )
-
     candidate_summary: str = Field(
         description="Short summary of candidate suitability"
     )
+
+
+client = genai.Client(
+    api_key=settings.GEMINI_API_KEY,
+    http_options=types.HttpOptions(
+        timeout=15000,
+        retry_options=types.HttpRetryOptions(
+            attempts=1
+        )
+    )
+)
 
 
 def analyze_resume_with_ai(resume_text, job_text):
@@ -37,7 +39,6 @@ def analyze_resume_with_ai(resume_text, job_text):
 You are an AI Resume Analyzer.
 
 Compare the candidate's resume with the job description.
-
 Only use information actually present in the resume
 and job description.
 
