@@ -90,13 +90,14 @@ def match_history(request):
     return render(request,"match_history.html",{"matches":matches})
 
 
-class MatchResultListAPI(generics.ListAPIView):
-    serializer_class=MatchResultSerializer
-    permission_classes=[IsAuthenticated]
 
+class MatchResultListAPI(generics.ListAPIView):
+    serializer_class = MatchResultSerializer
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return MatchResult.objects.filter(user=self.request.user).order_by("-created_at")
+        return MatchResult.objects.filter(resume__user=self.request.user).order_by("-created_at")
+
 
 
 class MatchResumeJobAPI(APIView):

@@ -1,8 +1,29 @@
+
+# Python
 myenv/
-.env
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+
+# Environment variables
+.env
+.env.*
+
+# Django
 db.sqlite3
 media/
+staticfiles/
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# Editors
 .vscode/
 .idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

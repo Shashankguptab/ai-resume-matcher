@@ -1,140 +1,41 @@
-# AI Resume Matcher
+# AI Resume & Job Matcher
 
-AI Resume Matcher is a Django-based web application that compares a candidate's resume with a job description and provides both a deterministic skill-match score and AI-powered feedback using Gemini.
-
-The application extracts text from uploaded PDF resumes, compares resume skills with job requirements, generates a match percentage, identifies matched and missing skills, and uses Gemini AI to provide strengths, ATS keywords, improvement suggestions, and a candidate suitability summary.
+A web application that compares a candidate's resume with a job description and provides a match score and AI-powered feedback using Google Gemini.
 
 ## Features
 
-* User authentication
-* Resume PDF upload
-* Resume text extraction using `pypdf`
-* Job description creation
-* Skill extraction from resume and job description
-* Resume-job match percentage
-* Matched skill identification
-* Missing skill identification
-* Gemini AI integration
-* AI-generated candidate strengths
-* AI-generated missing skills
-* Resume improvement suggestions
-* ATS keyword recommendations
-* Candidate suitability summary
-* Match history
-* Dashboard with resume, job, and analysis statistics
-* REST APIs using Django REST Framework
-* JWT authentication
-* User-specific data isolation
-* Gemini API fallback handling
+- User login with JWT authentication
+- Upload PDF resumes
+- Extract text from resumes
+- Add job descriptions
+- Identify matched and missing skills
+- Calculate resume match percentage
+- AI-generated strengths and suggestions
+- ATS keyword recommendations
+- Candidate suitability summary
+- View previous match results
 
 ## Tech Stack
 
-### Backend
-
-* Python
-* Django
-* Django REST Framework
-
-### Frontend
-
-* HTML
-* CSS
-* Django Templates
-
-### Database
-
-* SQLite
-
-### Authentication
-
-* Django Authentication
-* JWT using SimpleJWT
-
-### AI
-
-* Google Gemini API
-* Google GenAI Python SDK
-* Pydantic structured output
-
-### PDF Processing
-
-* pypdf
-
-### Other Tools
-
-* Git
-* GitHub
-* Postman
-* VS Code
-
-## Project Workflow
-
-```text
-User
- |
- |-- Upload Resume
- |       |
- |       --> PDF text extraction
- |
- |-- Add Job Description
- |
- --> Select Resume + Job
-         |
-         --> Deterministic Skill Matcher
-         |       |
-         |       --> Match Score
-         |       --> Matched Skills
-         |       --> Missing Skills
-         |
-         --> Gemini AI Analysis
-                 |
-                 --> Strengths
-                 --> Missing Skills
-                 --> Resume Suggestions
-                 --> ATS Keywords
-                 --> Candidate Summary
-         |
-         --> Save Match Result
-                 |
-                 --> Match History
-```
+- **Backend:** Python, Django, Django REST Framework
+- **Frontend:** React.js, JavaScript, CSS
+- **Database:** SQLite
+- **AI:** Google Gemini API
+- **Authentication:** JWT (SimpleJWT)
+- **PDF Processing:** PyPDF
+- **Tools:** Git, GitHub, Postman, VS Code
 
 ## Project Structure
 
 ```text
 ai_resume_matcher/
 │
-├── accounts/
-│
-├── resumes/
-│   ├── services/
-│   │   └── resume_parser.py
-│   ├── models.py
-│   ├── forms.py
-│   ├── serializers.py
-│   └── views.py
-│
-├── jobs/
-│   ├── models.py
-│   ├── forms.py
-│   ├── serializers.py
-│   └── views.py
-│
-├── matcher/
-│   ├── services/
-│   │   ├── matching_service.py
-│   │   └── gemini_service.py
-│   ├── models.py
-│   ├── forms.py
-│   ├── serializers.py
-│   └── views.py
-│
 ├── config/
-│   ├── settings.py
-│   └── urls.py
-│
+├── resumes/
+├── jobs/
+├── matcher/
 ├── templates/
-├── media/
+├── frontend/
 ├── manage.py
 ├── requirements.txt
 ├── .gitignore
@@ -143,193 +44,55 @@ ai_resume_matcher/
 
 ## Installation
 
-Clone the repository:
+### Backend Setup
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Move into the project directory:
-
-```bash
 cd ai_resume_matcher
-```
 
-Create a virtual environment:
+python -m venv myenv
+myenv\Scripts\activate
 
-```bash
-python -m venv venv
-```
-
-Activate the virtual environment on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-## Environment Variables
-
-Create a `.env` file in the project root.
+Create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-The `.env` file should not be uploaded to GitHub.
-
-## Database Setup
-
-Run migrations:
+Run migrations and start Django:
 
 ```bash
-python manage.py makemigrations
 python manage.py migrate
-```
-
-Create an admin user if required:
-
-```bash
-python manage.py createsuperuser
-```
-
-## Run the Application
-
-```bash
 python manage.py runserver
 ```
 
-Open:
+### Frontend Setup
 
-```text
-http://127.0.0.1:8000/
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-## REST API Authentication
+Frontend: `http://localhost:5173/`
 
-The project uses JWT authentication.
+Backend: `http://127.0.0.1:8000/`
 
-Obtain tokens:
+## How It Works
 
-```text
-POST /api/token/
-```
+1. User logs into the application.
+2. Uploads a PDF resume.
+3. Adds a job description.
+4. The backend extracts and compares skills.
+5. The application calculates a match percentage.
+6. Gemini generates resume feedback and suggestions.
+7. Results are saved and displayed in My Matches.
 
-Example request:
+**Shashank Gupta B**
 
-```json
-{
-    "username": "your_username",
-    "password": "your_password"
-}
-```
-
-The response contains:
-
-* Access token
-* Refresh token
-
-Use the access token for protected endpoints:
-
-```text
-Authorization: Bearer YOUR_ACCESS_TOKEN
-```
-
-## Matching Logic
-
-The application uses two matching layers.
-
-### Deterministic Matching
-
-The resume text and job description are checked against a predefined skill set.
-
-The score is calculated using:
-
-```text
-Match Score =
-Matched Required Skills / Total Required Job Skills × 100
-```
-
-This provides a transparent baseline score.
-
-### AI Analysis
-
-Gemini receives the extracted resume text and job description and returns structured information including:
-
-* Strengths
-* Missing skills
-* Resume suggestions
-* ATS keywords
-* Candidate summary
-
-The structured response is validated using Pydantic.
-
-## Error Handling
-
-Gemini is an external service, so AI requests are wrapped in exception handling.
-
-If Gemini fails because of:
-
-* API quota
-* Network problems
-* Invalid AI response
-* Model availability
-
-the deterministic matching system still works and returns a result.
-
-This provides graceful degradation and prevents the entire application from failing because of an external API issue.
-
-## Security
-
-The project includes user-level data isolation.
-
-Users can only access:
-
-* Their own resumes
-* Their own job descriptions
-* Their own match results
-
-For example:
-
-```python
-Resume.objects.get(
-    id=resume_id,
-    user=request.user
-)
-```
-
-Match results are filtered through the resume relationship:
-
-```python
-MatchResult.objects.filter(
-    resume__user=request.user
-)
-```
-
-The Gemini API key is stored in `.env` and is not committed to GitHub.
-
-## Future Improvements
-
-Possible future enhancements include:
-
-* DOCX resume support
-* OCR for scanned PDF resumes
-* Semantic matching using embeddings
-* Vector database integration
-* Resume rewriting recommendations
-* Improved ATS scoring
-* Cloud deployment
-* PostgreSQL support
-
-## Author
-<img width="1852" height="827" alt="Screenshot 2026-09-06 112754" src="https://github.com/user-attachments/assets/7fb7ca07-6e83-4c4c-960b-cc4fa6182d7c" />
-<img width="1896" height="903" alt="Screenshot 2026-09-06 112730" src="https://github.com/user-attachments/assets/0c4bff01-aa91-4296-a7dc-f2842961b0fe" />
-<img width="1896" height="907" alt="Screenshot 2026-09-06 112658" src="https://github.com/user-attachments/assets/90d080a1-8a3a-4177-9be8-b1c3b4adc91d" />
-<img width="1897" height="912" alt="Screenshot 2026-09-06 112419" src="https://github.com/user-attachments/assets/e4a1d5e6-5438-446a-b55f-4e9e15f310e4" />
-
-Shashank Gupta B
+GitHub: https://github.com/Shashankguptab

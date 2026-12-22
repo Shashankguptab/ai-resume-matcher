@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #faf7f0;
+  color: #193b38;
+}
+
+/* Navigation */
+
+.navbar {
+  padding: 24px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf7f0;
+  border-bottom: 1px solid #eae4d9;
+}
+
+.navbar h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: #164b43;
+}
+
+.navbar span {
+  background: #e9eee5;
+  padding: 10px 22px;
+  border-radius: 30px;
+  color: #164b43;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Main section */
+
+.container {
+  max-width: 1050px;
+  margin: 65px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.container h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.2;
+  color: #164b43;
+  max-width: 750px;
+  margin: 0 auto 18px;
+}
+
+.container>p {
+  color: #817d72;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 42px;
+}
+
+/* Form card */
+
+.card {
+  background: #ffffff;
+  max-width: 760px;
+  margin: auto;
+  padding: 42px;
+  border-radius: 24px;
+  text-align: left;
+  border: 1px solid #eee8dc;
+  box-shadow: 0 18px 50px rgba(47, 64, 49, 0.07);
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #164b43;
+  margin: 25px 0 15px;
+}
+
+.card h3:first-child {
+  margin-top: 0;
+}
+
+/* Inputs */
+
+.card input,
+.card textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e6e0d5;
+  background: #fdfbf7;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #193b38;
+  outline: none;
+  transition: 0.2s;
+}
+
+.card input:focus,
+.card textarea:focus {
+  border-color: #e47d58;
+  box-shadow: 0 0 0 3px rgba(228, 125, 88, 0.12);
+}
+
+.card textarea {
+  height: 180px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* Button */
+
+.card button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 17px;
+  background: #e47d58;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.card button:hover {
+  background: #ce6846;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(228, 125, 88, 0.22);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 20px;
+  }
+
+  .navbar h2 {
+    font-size: 21px;
+  }
+
+  .container {
+    margin: 35px auto;
+  }
+
+  .card {
+    padding: 25px 20px;
+  }
+}
+
+/* Hero section */
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  color: #64736b;
+  font-size: 14px;
+}
+
+.nav-links span:first-child {
+  color: #164b43;
+  font-weight: 700;
+}
+
+.hero {
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #e9eee5;
+  color: #487568;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 65px);
+  line-height: 1.15;
+  color: #164b43;
+}
+
+.hero h1 span {
+  color: #e47d58;
+  font-style: italic;
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 20px auto;
+  line-height: 1.8;
+  color: #817d72;
+}
+
+/* Form headings */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 30px 0 20px;
+}
+
+.step {
+  background: #e9eee5;
+  color: #164b43;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.section-heading h3 {
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #999187;
+}
+
+/* Upload area */
+
+.upload-box {
+  display: block;
+  text-align: center;
+  background: #fdfbf7;
+  border: 2px dashed #e4c9b8;
+  padding: 35px 15px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-box:hover {
+  background: #fff6ed;
+  border-color: #e47d58;
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  background: #f9e7dc;
+  color: #d87956;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  font-size: 25px;
+}
+
+.upload-box h4 {
+  margin-bottom: 8px;
+  color: #164b43;
+}
+
+.upload-box p {
+  font-size: 13px;
+  color: #999187;
+  margin: 0;
+}
+
+.upload-box input {
+  display: none;
+}
+
+/* Text area */
+
+.card textarea {
+  margin-top: 0;
+}
+
+/* Footer */
+
+.privacy {
+  text-align: center;
+  font-size: 12px;
+  color: #999187;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 0;
+  color: #999187;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f7f3eb;
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  padding: 45px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h1 {
+  color: #174c45;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.login-card label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #174c45;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.error {
+  color: #d9534f !important;
+  margin-top: 15px;
+}
